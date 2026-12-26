@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -29,7 +30,6 @@ $stmt = $pdo->prepare(
 $stmt->execute(['id' => $id]);
 $teachers = $stmt->fetchAll();
 
-// 4. Docs of this module (Module -> ModuleDocs -> Docs)
 $stmt = $pdo->prepare(
     'SELECT Docs.id, Docs.link
      FROM ModuleDocs
@@ -40,7 +40,6 @@ $stmt = $pdo->prepare(
 $stmt->execute(['id' => $id]);
 $docs = $stmt->fetchAll();
 
-// 5. Videos of this module (Module -> ModuleVideo -> Video)
 $stmt = $pdo->prepare(
     'SELECT Video.id, Video.link
      FROM ModuleVideo

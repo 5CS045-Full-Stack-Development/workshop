@@ -1,11 +1,12 @@
 <?php
+require __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
 $search  = trim($_GET['q'] ?? '');
 $filter  = trim($_GET['filter'] ?? '');
 if (!in_array($filter, LEVELS, true)) {
-	$filter = ''; // only allow known levels
+	$filter = '';
 }
 $page    = max(1, (int) ($_GET['page'] ?? 1));
 $perPage = 6;
@@ -43,7 +44,6 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $rows = $stmt->fetchAll();
 
-// Sidebar: all modules grouped by semester
 $sidebar = [];
 $all = $pdo->query('SELECT id, title, semester FROM Module ORDER BY semester, id')->fetchAll();
 foreach ($all as $m) {

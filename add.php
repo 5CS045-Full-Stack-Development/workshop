@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -8,7 +9,7 @@ $values = ['title' => '', 'paragraph' => '', 'level' => '', 'length' => '', 'sem
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	[$values, $errors] = readModuleInput($_POST);
 
-	$maxSize = 2 * 1024 * 1024; // 2 MB
+	$maxSize = 2 * 1024 * 1024;
 	$allowed = [
 		'image/jpeg' => 'jpg',
 		'image/png'  => 'png',
@@ -48,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		try {
 			$pdo->beginTransaction();
 
-			$imageId = null; // NULL when no file was chosen
+			$imageId = null;
 			if ($imageFile !== null) {
 				$img = $pdo->prepare('INSERT INTO Image (link, alt) VALUES (:link, :alt)');
 				$img->execute(['link' => $imageFile, 'alt' => $values['title']]);

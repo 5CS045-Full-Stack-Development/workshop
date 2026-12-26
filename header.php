@@ -16,6 +16,9 @@
 			<span><a href="index.php"><i class="fa-solid fa-house"></i></a></span>
 			<span class="<?= ($active ?? '') === 'docs' ? 'selected' : '' ?>"><a href="index.php">Docs</a></span>
 			<span class="<?= ($active ?? '') === 'add' ? 'selected' : '' ?>"><a href="add.php">Add Module</a></span>
+			<?php if (isset($_SESSION['user_id'])): ?>
+				<span><a href="logout.php">Logout</a></span>
+			<?php endif; ?>
 		</div>
 	</nav>
 </header>

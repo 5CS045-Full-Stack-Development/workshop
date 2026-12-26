@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -24,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	try {
 		$pdo->beginTransaction();
 
-		// Child rows first (foreign keys point at Module)
 		foreach (['ModuleDocs', 'ModuleVideo', 'TeacherDocs'] as $table) {
 			$pdo->prepare("DELETE FROM $table WHERE module_id = :id")->execute(['id' => $id]);
 		}

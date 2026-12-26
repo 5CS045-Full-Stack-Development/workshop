@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -31,7 +32,7 @@ $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	[$values, $errors] = readModuleInput($_POST);
 
-	$maxSize = 2 * 1024 * 1024; // 2 MB
+	$maxSize = 2 * 1024 * 1024;
 	$allowed = [
 		'image/jpeg' => 'jpg',
 		'image/png'  => 'png',
@@ -72,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		try {
 			$pdo->beginTransaction();
 
-			$newImageId = null; // NULL keeps the current image
+			$newImageId = null;
 			if ($imageFile !== null) {
 				$img = $pdo->prepare('INSERT INTO Image (link, alt) VALUES (:link, :alt)');
 				$img->execute(['link' => $imageFile, 'alt' => $values['title']]);
@@ -96,7 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 				'id'        => $id,
 			]);
 
-			// Remove the old Image row (only if no other module uses it)
 			if ($newImageId !== null && $record['img'] !== null) {
 				$del = $pdo->prepare(
 					'DELETE FROM Image WHERE id = :old
@@ -110,7 +110,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 			$pdo->commit();
 
-			// Delete the old file only after the database change succeeded
 			if ($oldFile !== null && is_file($oldFile)) {
 				unlink($oldFile);
 			}

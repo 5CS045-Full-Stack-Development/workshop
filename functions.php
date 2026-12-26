@@ -6,13 +6,10 @@ function formatDuration($weeks) {
 	return (int) $weeks === 1 ? "1 week" : $weeks . " weeks";
 }
 
-// Short escape helper
 function e($value) {
 	return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-// Validate the Module text fields (shared by add.php and edit.php).
-// Returns [cleanValues, errors].
 function readModuleInput(array $post): array {
 	$v = [
 		'title'     => trim($post['title'] ?? ''),
